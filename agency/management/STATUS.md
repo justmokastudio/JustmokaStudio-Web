@@ -1,4 +1,10 @@
-# Estado actual — PRJ-002-T023 · Refinamiento de Moka Interactive Shelf
+# Estado actual — PRJ-002-T024 · Mobile Stacked Project Shelf
+
+En móvil, los cinco proyectos forman una pila que avanza con el desplazamiento vertical. El acordeón aprobado de escritorio sigue vigente desde 1024 px. [Informe, QA y capturas](../reports/PRJ-002-T024/INFORME.md).
+
+---
+
+# Histórico — PRJ-002-T023 · Refinamiento de Moka Interactive Shelf
 
 La repisa de escritorio usa un acordeón horizontal basado en el video de Dirección. La fila redistribuye el ancho entre sus cinco tarjetas y conserva el orden. [Informe, QA y capturas](../reports/PRJ-002-T023/INFORME.md).
 

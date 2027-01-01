@@ -1,5 +1,11 @@
 # Registro de tareas — PRJ-002
 
+## PRJ-002-T024 — Mobile Stacked Project Shelf
+
+- **Alcance.** Pila de cinco proyectos vinculada al desplazamiento vertical hasta 699 px, siguiendo el video de Dirección.
+- **Responsables.** Frontend (04), implementación. QA y Ciberseguridad (07), verificación responsive. Codex, integración y entrega.
+- **Evidencia.** [Informe, QA y capturas](../reports/PRJ-002-T024/INFORME.md).
+
 ## PRJ-002-T023 — Refinamiento de Moka Interactive Shelf
 
 - **Estado.** Entrega local para revisión de Dirección.

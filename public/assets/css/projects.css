@@ -452,7 +452,11 @@
 .shelf-image img { width: 100%; height: auto; border-radius: .45rem; }
 
 @media (max-width: 699px) {
-  .shelf.is-ready .shelf-stack { display: block; }
+  .shelf.is-ready .shelf-stack {
+    --shelf-mobile-clearance: 12px;
+    --shelf-mobile-layer-step: 5px;
+    display: block;
+  }
   .shelf.is-ready .shelf-card,
   .shelf.is-ready .shelf-card[data-depth="0"],
   .shelf.is-ready .shelf-card:not([data-depth="0"]) {
@@ -461,18 +465,11 @@
     margin: 0;
     background: var(--shelf-paper);
     color: var(--shelf-ink);
+    z-index: calc(1 + var(--shelf-mobile-layer, 0));
   }
-  .shelf.is-ready .shelf-card + .shelf-card { margin-top: -1.2rem; }
-  .shelf.is-ready .shelf-card { scroll-margin-top: 6rem; }
-  .shelf.is-ready .shelf-card:nth-child(1) { z-index: 5; }
-  .shelf.is-ready .shelf-card:nth-child(2) { z-index: 4; }
-  .shelf.is-ready .shelf-card:nth-child(3) { z-index: 3; }
-  .shelf.is-ready .shelf-card:nth-child(4) { z-index: 2; }
-  .shelf.is-ready .shelf-card:nth-child(5) { z-index: 1; }
+  .shelf.is-ready .shelf-card + .shelf-card { margin-top: 1rem; }
   .shelf.is-ready .shelf-card .shelf-body { display: grid; }
   .shelf.is-ready .shelf-card .shelf-spine { display: none; }
-  .shelf.is-ready .shelf-card:not(.is-revealed) { opacity: 0; transform: translateY(1.5rem); }
-  .shelf.is-ready .shelf-card.is-revealed { opacity: 1; transform: translateY(0); }
   .shelf-position { margin-top: 1rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -482,6 +479,18 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .shelf.is-ready .shelf-card { transition: none; }
+  .shelf.is-ready [data-depth="0"] .shelf-body { animation: none; }
+}
+@media (max-width: 699px) and (prefers-reduced-motion: no-preference) {
+  .shelf.is-ready .shelf-card[data-mobile-stack] {
+    position: sticky;
+    /* La ficha alta deja recorrer su parte superior antes de fijar el borde inferior. */
+    top: min(
+      calc(var(--nav-height) + var(--shelf-mobile-clearance) + var(--shelf-mobile-layer) * var(--shelf-mobile-layer-step)),
+      calc(100dvh - var(--shelf-mobile-height) - var(--shelf-mobile-clearance))
+    );
+    transition: none;
+  }
   .shelf.is-ready [data-depth="0"] .shelf-body { animation: none; }
 }
 @media (min-width: 960px) {

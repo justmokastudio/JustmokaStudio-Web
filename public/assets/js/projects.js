@@ -31,11 +31,14 @@ function initProjectShelf(shelf) {
   const desktop = window.matchMedia('(min-width: 1024px)');
   const mobile = window.matchMedia('(max-width: 699px)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let observer;
   let active = 0;
   let openDialog;
   let opener;
   let desktopPrepared = false;
+  let mobileResize;
+  let mobileAnchors = [];
+  let mobileFrame = 0;
+  let mobileScrollPending = false;
 
   function bindDialog(dialog) {
     const close = dialog.querySelector('.shelf-modal-close');
@@ -195,7 +198,7 @@ function initProjectShelf(shelf) {
     }
   }
 
-  function select(index, focus) {
+  function select(index, focus, fromScroll = false) {
     const previous = projects[active];
     const focusWasInCard = previous.body.contains(document.activeElement);
     const selected = (index + projects.length) % projects.length;
@@ -209,9 +212,9 @@ function initProjectShelf(shelf) {
     project.dot.setAttribute('aria-current', 'true');
     const number = String(active + 1).padStart(2, '0');
     count.textContent = number + ' / ' + String(projects.length).padStart(2, '0');
-    if (mobile.matches && (previous !== project || focus)) {
-      project.card.classList.add('is-revealed');
-      project.card.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'start' });
+    if (fromScroll) return;
+    if (mobile.matches && mobileAnchors.length) {
+      scrollToMobileProject(active, reducedMotion.matches ? 'instant' : 'smooth');
     }
     if (focus === 'dot') project.dot.focus({ preventScroll: true });
     if (focus === 'heading' || (focusWasInCard && previous !== project)) {
@@ -222,8 +225,87 @@ function initProjectShelf(shelf) {
     }
   }
 
+  function updateMobileSelection() {
+    mobileFrame = 0;
+    if (mobileScrollPending || !mobileAnchors.length) return;
+    const stackTop = stack.getBoundingClientRect().top;
+    const index = mobileAnchors.findLastIndex(({ offset, top }) => stackTop + offset <= top + 1);
+    if (Math.max(0, index) !== active) select(Math.max(0, index), undefined, true);
+  }
+
+  function queueMobileSelection() {
+    if (!mobileFrame) mobileFrame = requestAnimationFrame(updateMobileSelection);
+  }
+
+  function finishMobileScroll() {
+    mobileScrollPending = false;
+    queueMobileSelection();
+  }
+
+  function measureMobileCards() {
+    const style = getComputedStyle(stack);
+    const header = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const clearance = parseFloat(style.getPropertyValue('--shelf-mobile-clearance'));
+    const step = parseFloat(style.getPropertyValue('--shelf-mobile-layer-step'));
+    let offset = 0;
+    mobileAnchors = projects.map(({ card }, index) => {
+      offset += parseFloat(getComputedStyle(card).marginTop) || 0;
+      const height = card.offsetHeight;
+      const anchor = { offset, height, top: header + clearance + index * step };
+      offset += height;
+      return anchor;
+    });
+    for (const [index, { card }] of projects.entries()) {
+      card.style.setProperty('--shelf-mobile-height', mobileAnchors[index].height + 'px');
+    }
+    queueMobileSelection();
+  }
+
+  function scrollToMobileProject(index, behavior, focused) {
+    const { offset, top } = mobileAnchors[index];
+    const naturalTop = window.scrollY + stack.getBoundingClientRect().top + offset;
+    let destination = naturalTop - top;
+    if (focused) {
+      const relativeBottom = focused.getBoundingClientRect().bottom - projects[index].card.getBoundingClientRect().top;
+      destination = Math.max(destination, naturalTop + relativeBottom - window.innerHeight + 16);
+    }
+    mobileScrollPending = behavior === 'smooth' && 'onscrollend' in window && Math.abs(destination - window.scrollY) > 1;
+    window.scrollTo({ top: destination, behavior });
+  }
+
+  function trackMobileCards() {
+    mobileResize?.disconnect();
+    window.removeEventListener('scroll', queueMobileSelection);
+    window.removeEventListener('scrollend', finishMobileScroll);
+    window.removeEventListener('resize', measureMobileCards);
+    cancelAnimationFrame(mobileFrame);
+    mobileFrame = 0;
+    mobileScrollPending = false;
+    mobileAnchors = [];
+    if (!mobile.matches) {
+      for (const { card } of projects) {
+        if (!card.hasAttribute('data-mobile-stack')) continue;
+        card.removeAttribute('data-mobile-stack');
+        card.style.removeProperty('--shelf-mobile-layer');
+        card.style.removeProperty('--shelf-mobile-height');
+      }
+      return;
+    }
+    for (const [index, { card }] of projects.entries()) {
+      card.setAttribute('data-mobile-stack', '');
+      card.style.setProperty('--shelf-mobile-layer', index);
+    }
+    measureMobileCards();
+    if ('ResizeObserver' in window) {
+      mobileResize = new ResizeObserver(measureMobileCards);
+      for (const { card } of projects) mobileResize.observe(card);
+    }
+    window.addEventListener('scroll', queueMobileSelection, { passive: true });
+    window.addEventListener('scrollend', finishMobileScroll);
+    window.addEventListener('resize', measureMobileCards);
+  }
+
   function syncLayout() {
-    observer?.disconnect();
     const focused = document.activeElement;
     shelf.classList.toggle('is-mobile', mobile.matches);
     if (desktop.matches) {
@@ -245,31 +327,17 @@ function initProjectShelf(shelf) {
       } else {
         project.trigger.removeAttribute('aria-controls');
       }
-      if (!mobile.matches) project.card.classList.remove('is-revealed');
     }
     if (focused.closest('[inert], [hidden]')) projects[active].heading.focus({ preventScroll: true });
     else if (nav.contains(focused) || position.contains(focused)) focused.focus({ preventScroll: true });
-    if (mobile.matches) {
-      projects[0].card.classList.add('is-revealed');
-      if ('IntersectionObserver' in window) {
-        observer = new IntersectionObserver(entries => {
-          for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            entry.target.classList.add('is-revealed');
-            observer.unobserve(entry.target);
-          }
-        }, { rootMargin: '0px 0px -12% 0px', threshold: .08 });
-        for (const project of projects.slice(1)) observer.observe(project.card);
-      } else {
-        for (const project of projects) project.card.classList.add('is-revealed');
-      }
-    }
+    if (shelf.classList.contains('is-ready')) trackMobileCards();
   }
 
   nav.querySelector('.shelf-prev').addEventListener('click', () => select(active - 1));
   nav.querySelector('.shelf-next').addEventListener('click', () => select(active + 1));
   reducedMotion.addEventListener('change', () => {
     if (reducedMotion.matches) stack.removeAttribute('data-motion');
+    if (mobile.matches) finishMobileScroll();
   });
   shelf.addEventListener('keydown', event => {
     if (openDialog?.open || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented) return;
@@ -278,6 +346,14 @@ function initProjectShelf(shelf) {
     event.preventDefault();
     const focus = position.contains(event.target) ? 'dot' : undefined;
     select(indices[event.key], event.target.closest('.shelf-spine') ? 'heading' : focus);
+  });
+  stack.addEventListener('focusin', event => {
+    if (!mobileAnchors.length || !event.target.matches(':focus-visible')) return;
+    const index = projects.findIndex(({ card }) => card.contains(event.target));
+    if (index < 0) return;
+    const rect = event.target.getBoundingClientRect();
+    const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    if (!event.target.contains(hit)) scrollToMobileProject(index, 'instant', event.target);
   });
 
   // Permite deslizar sobre la imagen ampliable sin abrirla al terminar el gesto.
@@ -311,6 +387,7 @@ function initProjectShelf(shelf) {
   nav.hidden = false;
   position.hidden = false;
   shelf.classList.add('is-ready');
+  trackMobileCards();
   mobile.addEventListener('change', syncLayout);
   desktop.addEventListener('change', syncLayout);
 }

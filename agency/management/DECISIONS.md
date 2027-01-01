@@ -1,5 +1,9 @@
 ﻿# Registro de decisiones — PRJ-002
 
+## D-023 — Pila de Proyectos vinculada al desplazamiento en móvil
+
+T024 aplica el patrón del video de Dirección hasta 699 px. Las tarjetas conservan su orden y cada una sube por delante de la anterior al desplazar la página. Se usa el flujo vertical simple cuando el visitante prefiere movimiento reducido. Desde 700 px se mantienen los modos aprobados de tableta y escritorio.
+
 ## D-022 — Acordeón horizontal de Proyectos
 
 La corrección de T023 sigue el video de Dirección. Desde 1024 px, las fichas conservan su orden en una fila Flexbox y reparten el ancho disponible. La ficha activa anterior se contrae mientras se abre la siguiente. Los paneles, las flechas y los indicadores siguen disponibles.
