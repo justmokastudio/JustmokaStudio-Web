@@ -3,3 +3,6 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+.codex-log/
+*.log
+__pycache__/

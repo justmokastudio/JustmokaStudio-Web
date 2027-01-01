@@ -1,4 +1,99 @@
-# Informe consolidado — PRJ-002-T010
+# Estado actual — PRJ-002-T015 · Ajustes finales del Hero
+
+**31 de diciembre de 2026.** Dirección aprobó definitivamente el símbolo v2 y `justmokastudio.`. La portada de T015 se completó en local y queda pendiente de revisión visual antes de avanzar a Servicios.
+
+- Las sombras se alinean con las seis suelas en móvil y escritorio. A 390 × 844 px la portada mide 844 px y conserva los 30 px bajo la cabecera.
+- El indicador de 44 × 44 px enlaza a Servicios desde móvil y escritorio. La comparación de diez vistas en Chrome confirmó la posición del texto, los botones y la ilustración.
+- [Informe breve y capturas de T015](../reports/PRJ-002-T015/INFORME.md).
+
+---
+
+# Histórico — PRJ-002-T014 · Moka Creative
+
+**31 de diciembre de 2026. Implementación local verificada.** Tras la aprobación parcial de T014, Dirección aprobó definitivamente la marca de cabecera y autorizó los ajustes finales de portada en T015.
+
+- La cabecera integra de forma experimental el símbolo v2 y la marca B en una línea. La navegación de escritorio conserva su posición.
+- La separación superior móvil queda en 30 px. A 390 × 844 px se redujo desde 74 px. Los tres personajes comparten iluminación cálida y sombras suaves. Una flecha de 44 × 44 px enlaza a Servicios.
+- Se modificaron dos archivos públicos, `index.html` y `assets/css/creative.css`. Se conservaron las imágenes, el JavaScript, los textos, los metadatos, el resto de la web y la opción EN inactiva.
+- Las 14 vistas principales de Chrome pasaron sin desbordamiento horizontal ni solapes de cabecera. En una prueba adicional de escritorio a 320 px con barras clásicas, QA detectó un recorte del foco del menú. Se ocultó la flecha decorativa de «Hablemos» por debajo de 330 px y se verificaron 30 casos sin recortes. No se probaron dispositivos físicos ni otros motores de navegador.
+- [Informe y capturas de T014](../reports/PRJ-002-T014/INFORME.md). Sin publicación ni avances en otras secciones.
+
+---
+
+# Histórico — PRJ-002-T013 · Moka Creative
+
+**31 de diciembre de 2026. Revisión incremental implementada en local, pendiente de aprobación visual del Director General.** El cambio se limita a la cabecera, la navegación y la portada. El resto conserva el diseño de T012.
+
+- Se ejecutaron los perfiles de Diseño y Marketing en paralelo, Frontend tras consolidar sus especificaciones y QA después de integrar la web.
+- La cabecera fija indica la sección actual. La portada emplea los personajes, el fondo y la marca transparente suministrados. La opción EN está bloqueada. El eslogan y las llamadas a la acción coinciden con la orden.
+- Se corrigieron el estado activo al desplazar con el menú desplegado, el ajuste de botones en tableta y el contraste de la navegación al fallar JavaScript. Se repitieron los casos afectados.
+- Chrome local comprobó ocho anchos de 360 a 1920 px y alturas reducidas. Las comparaciones de estilos y geometría de las secciones protegidas y privacidad no mostraron diferencias en los atributos evaluados. El formulario conserva el código anterior.
+- [Informe consolidado y seis capturas](../reports/PRJ-002-T013/INFORME.md). La revisión pendiente incluye escritorio, móvil y tableta. No se ha publicado ni se han modificado las siguientes secciones. El inglés y los proyectos reales permanecen pendientes.
+
+---
+
+# Histórico — PRJ-002-T012 · Moka Premium v0.2
+
+**31 de diciembre de 2026.** Web rediseñada y verificada localmente en `public/`. Pendiente de revisión de Dirección. Se mantienen los seis traslados preparados en el índice por T011 y su archivo ZIP histórico. Sin commit, push, compra ni despliegue.
+
+- Los perfiles `disenador-ui-ux` y `seo-marketing-contenidos` trabajaron en paralelo. Tras consolidar sus entregas, `desarrollador-frontend` implementó las páginas e interacciones. `qa-ciberseguridad` revisó el resultado de forma independiente y confirmó la corrección del foco. Los cuatro perfiles se seleccionaron por `agent_type`.
+- Se integró el logotipo original sin modificar sus bytes, junto con fuentes e ilustraciones locales. La web presenta cinco servicios, estado provisional del portafolio, estudio, proceso en cinco pasos y consulta voluntaria. Sin proyectos atribuidos ni URL canónica definitiva.
+- Chrome 159 en Windows verificó las dos páginas a 360, 390, 768, 1024 y 1440 px sin desbordamiento horizontal. Se probaron menú, teclado, movimiento reducido, navegación sin JS, validación y URL preparada con y sin nombre. Las solicitudes de prueba a WhatsApp se interceptaron y cancelaron antes de salir. Sin errores ni avisos de consola en el recorrido local final.
+- Se corrigieron el ajuste de las acciones en tableta, el foco al cambiar de modo de navegación, los avisos de precarga de fuentes al abrir por archivo y el salto del menú antes de cargar JavaScript. Se repitieron las comprobaciones afectadas.
+- [Informe consolidado para Dirección](../reports/PRJ-002-T012/INFORME.md) con archivos, pruebas, medidas locales, referencias del arte y capturas. Siguen pendientes el material autorizado del portafolio, validación de privacidad, pruebas en otros motores y dispositivos, dominio, alojamiento y aprobación para publicar.
+
+---
+
+# Histórico — PRJ-002-T011
+
+**Estado:** migración y verificaciones posibles completadas el 31 de diciembre de 2026. No se publicó la web ni se creó un repositorio remoto.
+
+## Delegación real
+
+- Inspecciones previas en paralelo: la CLI local invocó por `agent_type` los perfiles personalizados `arquitecto-software` (16:49:46.990 UTC) y `devops-infraestructura` (16:49:50.295 UTC), en la sesión `01a2cd01-dbcd-7812-b27a-1d20670d566e`. Ambos entregaron resultados; las ejecuciones se solaparon. Arquitectura confirmó el traslado conjunto de HTML y `assets/` conservando rutas relativas. DevOps confirmó Git local en `main`, remoto existente y necesidad de servir únicamente `public/`.
+- Revisión posterior: la CLI invocó por `agent_type` a `qa-ciberseguridad` a las 16:51:47.540 UTC, sesión `01a2cd03-b021-7320-89f3-f389a25a16ca`. QA revisó el resultado en lectura, no detectó defectos estáticos en la migración, comprobó archivos, referencias y `git diff --check`; señaló que la seguridad del despliegue depende de servir solo `public/`.
+- Un primer intento de inspección produjo dos subagentes genéricos que leyeron perfiles Markdown/TOML, pero no usaron `agent_type`: al existir ahora `.git`, la CLI deshabilitó la configuración local por falta de confianza. Se aplicó `codex exec --trust` **solo para este proyecto**, y las invocaciones nativas posteriores funcionaron. Este cambio persiste como confianza de proyecto; no se modificó configuración global de Codex.
+
+## Git y archivos modificados
+
+- Ruta comprobada: `D:\MokaStudio\justmokastudio`. Al iniciar T011 ya contenía `.git` propio del usuario actual; rama `main`, commit `eff74fd` (`Inicio`), remoto `origin` existente y árbol limpio. No se ejecutó `git init`, no se creó remoto, no se hizo commit ni push.
+- `D:/.git` sigue existiendo como repositorio superior de otro propietario, sin rutas de este proyecto en su índice. Solo se consultó mediante `git -c safe.directory=D:/` en comandos de lectura; no se modificó ni se guardó una excepción global.
+- Movidos con `git mv`: `index.html` → `public/index.html`, `privacidad.html` → `public/privacidad.html` y `assets/` → `public/assets/` (CSS, JS, favicon y logotipo). Los hashes de los seis archivos coinciden con `HEAD` antes de mover.
+- Modificados: `README.md` (apertura desde VS Code y raíz pública), `AGENTS.md` (raíz `public/`), `.gitignore` (logs y caché local), `agency/management/BRIEF.md`, `TASKS.md`, `STATUS.md` y `DECISIONS.md`.
+- Creado: `agency/reports/JMS_PRJ-002_Agency_Review.zip` como entrega interna de documentación seleccionada. Antes del empaquetado se comprobaron los nombres y contenidos para detectar credenciales y secretos; el ZIP se validó con lectura de todas sus entradas y CRC.
+
+## Estructura definitiva
+
+```text
+justmokastudio/
+  .git/  .codex/agents/  agency/management/  agency/roles/  agency/reports/
+  AGENTS.md  README.md  .gitignore
+  public/
+    index.html  privacidad.html
+    assets/css/styles.css  assets/js/main.js
+    assets/img/logo.webp  assets/favicon.svg
+```
+
+El logotipo WebP original conserva su SHA-256 `0D1DE1A44090B1AE269E52479CE32B8C826ABEB25F4571ACF330672BA93494B9` y sigue sin estar integrado en la interfaz.
+
+## Verificaciones y resultados
+
+- Integridad: los seis blobs movidos coinciden con sus blobs de `HEAD`; logo con SHA-256 intacto.
+- JavaScript: `node --check public/assets/js/main.js` terminó sin errores. HTML: el parser estándar comprobó sintaxis básica, 22 enlaces en `index.html` y 4 en `privacidad.html`; los recursos locales y fragmentos comprobaron sin faltantes. CSS: 193 llaves de apertura y 193 de cierre; esta cuenta no equivale a validación completa de CSS.
+- Servidor local con raíz `public/`: ambas páginas y los cuatro recursos respondieron 200. `AGENTS.md`, `agency/management/STATUS.md` y `.codex/agents/07-qa-ciberseguridad.toml` respondieron 404. No se verificó alojamiento público.
+- QA confirmó revisión estática y `git diff --check` sin errores. No se ejecutó prueba visual ni interacción de formulario: el host del navegador integrado no estuvo disponible.
+- `public/` contiene únicamente los dos HTML y los cuatro recursos de `assets/`. No incluye `.git/`, `.codex/`, `agency/`, `AGENTS.md` ni documentación interna.
+
+## Riesgos, bloqueos y próxima acción
+
+- Bloqueo de navegador: host de acceso no disponible; quedan pendientes navegación visual, menú móvil y formulario en navegador real. No se envió ningún formulario a WhatsApp.
+- Riesgo condicionado al futuro despliegue: si un alojamiento sirviera la raíz del repositorio, expondría documentos internos; configurar y verificar `public/` como raíz exclusiva.
+- La información de privacidad sigue siendo preliminar y los proyectos reales siguen pendientes. No se adquirió el dominio ni se rediseñó la web.
+- Próxima acción recomendada: ejecutar revisión visual y funcional en navegador disponible y, antes de cualquier publicación autorizada, definir plataforma que sirva solo `public/` y revisar privacidad.
+
+---
+
+# Histórico — PRJ-002-T010
 
 **Estado:** validación completada el 31 de diciembre de 2026. La delegación y selección nativa de los perfiles 02 y 07 funcionaron en la CLI local.
 

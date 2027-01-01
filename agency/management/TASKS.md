@@ -1,5 +1,46 @@
 # Registro de tareas — PRJ-002
 
+## PRJ-002-T015 — Ajustes finales del Hero
+
+- **Alcance.** Sombras de contacto en móvil y escritorio, altura inicial de la portada móvil e indicador a Servicios también en escritorio.
+- **Ejecución.** Frontend (04) implementó los ajustes en `public/assets/css/creative.css`. QA (07) revisó la implementación en Chrome.
+- **Estado.** Implementada y verificada en local. Queda pendiente la aprobación visual de la portada.
+- **Evidencia.** [Informe breve y tres capturas](../reports/PRJ-002-T015/INFORME.md).
+
+## PRJ-002-T014 — Moka Creative · Refinamiento de cabecera, navegación y portada
+
+- **Estado a 31 de diciembre de 2026.** Aprobación visual parcial. Dirección aprobó definitivamente el logotipo v2 y la composición `justmokastudio.`. Los ajustes finales de portada se registran en T015.
+- **Alcance aprobado.** Probar el símbolo v2 con la composición B en la cabecera. Compactar la portada móvil, integrar los personajes originales con luz y sombra y añadir el enlace a Servicios. Conservar la portada de escritorio y las demás secciones.
+- **Ejecución.** Diseño UI/UX (03) definió las especificaciones. Frontend (04) modificó `public/index.html` y `public/assets/css/creative.css`. QA (07) comprobó la versión integrada de forma independiente. Coordinación comparó ambas versiones y reunió las evidencias.
+- **Control.** Chrome local, diez anchos solicitados y cuatro vistas adicionales. Se eliminó el espacio variable sobre la etiqueta móvil. Sin diferencias en los píxeles de portada bajo la cabecera en los cuatro anchos de escritorio solicitados.
+- **Evidencia.** [Informe, comparación a 390 px y once capturas](../reports/PRJ-002-T014/INFORME.md).
+
+## PRJ-002-T013 — Moka Creative · Cabecera, navegación y portada
+
+- **Estado a 31 de diciembre de 2026.** Aprobación visual parcial de la composición de escritorio. La revisión de la marca y de la portada móvil continúa en T014.
+- **Alcance.** Composición del boceto de Canva con sus recursos originales, mensaje aprobado, navegación fija con enlace activo, selector ES / EN informativo, acciones de contacto y proyectos, adaptación móvil y movimiento reducido.
+- **Ejecución.** Diseño y Marketing analizaron en paralelo. Frontend implementó la estructura y navegación. Coordinación integró estilos, fuentes e imágenes. QA realizó la revisión independiente posterior y repitió las pruebas de las correcciones.
+- **Control.** Se verificaron los ocho anchos de la orden y alturas reducidas. Se corrigieron el cálculo del enlace activo con menú abierto, el ajuste de acciones en tableta estrecha y la navegación de respaldo sin JavaScript.
+- **Evidencia.** [Informe consolidado y seis capturas reales](../reports/PRJ-002-T013/INFORME.md).
+- **Decisión posterior.** Dirección autorizó exclusivamente los refinamientos de T014.
+
+## PRJ-002-T012 — Rediseño profesional Moka Premium · v0.2
+
+- **Estado a 31 de diciembre de 2026.** Implementación y revisión local completadas. Pendiente de revisión de Dirección. Sin publicación.
+- **Fase A.** Diseño y Marketing trabajaron en paralelo en el concepto visual, el recorrido, los textos y los metadatos.
+- **Fase B.** Frontend implementó las dos páginas, las secciones y las interacciones. Coordinación integró tipografía, portada, recursos y ajustes adaptables.
+- **Fase C.** QA independiente y pruebas de Coordinación en Chrome local. Se corrigieron el foco al cambiar de ancho, la distribución de acciones en tableta, la precarga de fuentes al abrir por archivo y el desplazamiento del menú durante la carga.
+- **Evidencia.** [Informe de Dirección y cinco capturas](../reports/PRJ-002-T012/INFORME.md). Conservar el ZIP histórico de T011 por separado.
+
+## PRJ-002-T011 — Consolidar entorno y separar sitio público
+
+- **Estado:** implementación y verificaciones completadas el 31 de diciembre de 2026; publicación pendiente de autorización.
+- **Realizado:** inspecciones paralelas nativas de Arquitectura y DevOps; revisión nativa de QA después de migrar; traslado de las dos páginas y `assets/` completo a `public/`; actualización de `README.md`, `AGENTS.md`, `.gitignore` y documentos de gestión.
+- **Git:** ya existía un repositorio propio limpio en esta carpeta al iniciar T011; se conservó. No se ejecutó `git init` ni se tocó `D:/.git`.
+- **Verificación:** hashes Git de seis archivos originales iguales tras mover; sintaxis JavaScript; enlaces y anclas locales; listado exclusivo de `public/`; servidor HTTP local con 200 para sitio y 404 para documentos internos; revisión estática de QA. Navegador integrado no disponible.
+- **Entrega para Dirección:** `agency/reports/JMS_PRJ-002_Agency_Review.zip`, con documentación interna seleccionada y escaneada en busca de secretos antes de empaquetar.
+- **Pendiente:** prueba visual/interactiva en navegador disponible; confirmar plataforma y configuración de publicación exclusiva de `public/`; revisar privacidad; integrar logo en tarea futura aprobada.
+
 ## PRJ-002-T009 — Configurar entorno asistido por agentes
 
 - **Estado:** completada.
@@ -18,7 +59,7 @@
 
 ## Próximas tareas sugeridas
 
-- Incorporar el logotipo oficial cuando se entregue el archivo autorizado.
 - Añadir proyectos reales al portafolio cuando se entreguen contenido e imágenes autorizadas.
+- Ampliar pruebas de navegador a otros motores, dispositivos físicos y lectores de pantalla.
 - Revisar textos y privacidad antes de cualquier publicación.
 - Confirmar dominio y alojamiento como decisión de negocio; requiere autorización antes de contratar o publicar.

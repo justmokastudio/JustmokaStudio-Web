@@ -5,9 +5,11 @@
 
 ## Marca y producto
 
-- **Estilo:** Moka, minimalista, elegante y editorial.
+- **Moka Creative · PRJ-002-T015.** Dirección dio aprobación visual parcial a T014 y aprobó definitivamente la marca de cabecera. Autorizó tres ajustes finales de portada en T015. La revisión visual de la portada precede al trabajo en Servicios.
+- **Base v0.2 · Moka Premium.** Se conserva el diseño anterior desde Servicios, incluido el pie y la página de privacidad.
+- **Mensaje de inicio.** «Código recién tostado. Software listo para escalar.» La descripción es «Diseñamos, desarrollamos y escalamos productos digitales.» Las acciones conducen a Contacto y Proyectos.
 - **Tecnologías:** HTML5, CSS3 y JavaScript.
-- **Secciones:** inicio, servicios, nosotros, portafolio, metodología y contacto.
+- **Recorrido:** inicio, servicios, proyectos, estudio, proceso y contacto. Cada servicio permite iniciar una consulta con la opción ya seleccionada.
 - **Servicios:** diseño y desarrollo web; webs corporativas y landing pages; ecommerce y tiendas virtuales; aplicaciones web y sistemas; mantenimiento web.
 
 ## Contacto
@@ -19,10 +21,17 @@
 
 ## Activos y contenido
 
-- Logotipo oficial: existente, pendiente de incorporar.
-- Portafolio: proyectos reales pendientes de incorporar.
+- La cabecera usa el símbolo aprobado `public/assets/img/logo-v2-sin-fondo.webp` y la composición B, `justmokastudio.` en una línea. El pie y el favicon usan `public/assets/img/logo.webp`.
+- El boceto privado `agency/design/hero-reference.webp` guía la composición. El fondo y los personajes se sirven por separado desde `public/assets/img/hero/`. Space Grotesk e Inter son locales y se aplican únicamente en la zona de T013.
+- Español activo. La opción EN permanecerá bloqueada hasta contar con traducciones completas aprobadas.
+- Portafolio con estado provisional. Para cada trabajo se necesitan autorización de publicación, nombre, alcance, descripción y material visual con derechos de uso.
+- El formulario utiliza el servicio elegido, la idea y un nombre opcional. El enlace comparte el texto con WhatsApp al abrirlo. El visitante decide si envía el mensaje al estudio.
 - No atribuir trabajos, testimonios ni resultados que no hayan sido proporcionados y confirmados.
 
 ## Restricciones
 
 No rediseñar la web sin tarea aprobada; no contratar servicios; no publicar; no instalar dependencias innecesarias; mantener documentación interna fuera del sitio público; no modificar configuraciones globales de Codex sin autorización.
+
+## Estructura de trabajo
+
+La web ejecutable está en `public/`. `AGENTS.md`, `.codex/`, `agency/` y los documentos de coordinación permanecen en la raíz privada del repositorio. Cualquier publicación futura debe tomar exclusivamente `public/` como raíz o artefacto.

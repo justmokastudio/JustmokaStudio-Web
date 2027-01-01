@@ -18,8 +18,8 @@
 - Solicita autorización del Director General antes de generar gastos, eliminar información o publicar en producción.
 - No contrates servicios, publiques ni alteres configuraciones globales de Codex sin autorización expresa.
 - No añadas dependencias innecesarias.
-- No expongas `agency/` ni documentación interna en el sitio público. La web actual es HTML, CSS y JavaScript estáticos.
-- El dominio `justmokastudio.com` todavía no está adquirido. No presentes proyectos de portafolio, logotipo ni credenciales como incorporados mientras estén pendientes.
+- La raíz del sitio es `public/`. No incluyas `agency/`, `.codex/`, `.git/`, `AGENTS.md` ni documentación interna en un artefacto público. La web actual es HTML, CSS y JavaScript estáticos.
+- El dominio `justmokastudio.com` todavía no está adquirido. El logotipo oficial está en `public/assets/img/logo.webp`, integrado sin modificar el original desde v0.2. No presentes proyectos de portafolio ni credenciales como incorporados mientras estén pendientes.
 
 ## Perfiles de agencia
 
