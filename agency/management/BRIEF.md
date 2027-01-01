@@ -26,6 +26,7 @@
 - Español activo. La opción EN permanecerá bloqueada hasta contar con traducciones completas aprobadas.
 - La repisa de escritorio presenta Armando Faros con las capturas aportadas y conserva las portadas y descripciones de Mercado Raíz, Norte Arquitectura, Turno Claro y Nexo Operaciones. Las tarjetas comparten una fila de ancho adaptable y cada proyecto abre su ficha de detalles dentro del sitio. [Entrega de T023](../reports/PRJ-002-T023/INFORME.md).
 - Hasta 699 px, Moka Vertical Expand organiza Proyectos en un acordeón de cinco fichas. Se abre con Armando Faros y cada ficha revela su imagen o portada, descripción, tecnologías e información técnica dentro de la web. La revisión visual de Dirección está pendiente. [Entrega móvil](../reports/PRJ-002-T023-moka-vertical-expand/INFORME.md).
+- «Ver detalles» abre Moka Expandable Bento Details desde cualquiera de los cinco proyectos. El diálogo reúne la portada, la descripción, el objetivo, las funcionalidades, las tecnologías y la aportación documentada. [Entrega del diálogo Bento](../reports/PRJ-002-T024-moka-expandable-bento-details/INFORME.md).
 - El formulario utiliza el servicio elegido, la idea y un nombre opcional. El enlace comparte el texto con WhatsApp al abrirlo. El visitante decide si envía el mensaje al estudio.
 - No atribuir trabajos, testimonios ni resultados que no hayan sido proporcionados y confirmados.
 

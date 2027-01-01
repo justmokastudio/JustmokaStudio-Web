@@ -1,4 +1,10 @@
-# Estado actual — Orden PRJ-002-T023 · Moka Vertical Expand
+# Estado actual — Orden PRJ-002-T024 · Moka Expandable Bento Details
+
+Los cinco proyectos abren un diálogo Bento mediante «Ver detalles». El panel adapta su distribución a cada pantalla y reúne las portadas, descripciones, objetivos, funcionalidades, tecnologías y aportaciones documentadas. La aprobación visual del Director General está pendiente. [Informe, QA y capturas](../reports/PRJ-002-T024-moka-expandable-bento-details/INFORME.md).
+
+---
+
+# Histórico — Orden PRJ-002-T023 · Moka Vertical Expand
 
 La sección móvil de Proyectos presenta un acordeón vertical hasta 699 px. Armando Faros abre la sección y las cinco fichas conservan su orden y su información técnica. La aprobación visual del Director General está pendiente. [Informe, QA y capturas](../reports/PRJ-002-T023-moka-vertical-expand/INFORME.md).
 

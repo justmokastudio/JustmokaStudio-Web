@@ -1,5 +1,12 @@
 # Registro de tareas — PRJ-002
 
+## Orden PRJ-002-T024 — Moka Expandable Bento Details
+
+- **Estado.** Implementación local para revisión visual y aprobación del Director General.
+- **Alcance.** Botón uniforme «Ver detalles» y diálogo Bento responsive para los cinco proyectos, con desplazamiento interno, teclado y movimiento reducido.
+- **Trazabilidad.** La orden comparte el código T024 con la entrega Mobile Stacked Project Shelf y se registra en un expediente propio.
+- **Evidencia.** [Informe, QA y capturas](../reports/PRJ-002-T024-moka-expandable-bento-details/INFORME.md).
+
 ## Orden PRJ-002-T023 — Moka Vertical Expand
 
 - **Estado.** Implementación local lista para revisión visual y aprobación del Director General.

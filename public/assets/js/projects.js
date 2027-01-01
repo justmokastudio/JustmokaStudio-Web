@@ -19,6 +19,137 @@ function createShelfIcon(pathData) {
   return icon;
 }
 
+const shelfProjectObjectives = {
+  armando: 'Gestionar el inventario, los catálogos y los almacenes de una tienda de iluminación automotriz.',
+  mercado: 'Recorrer el catálogo de temporada y preparar una cesta de compra.',
+  norte: 'Organizar la consulta de obras por tipología y presentar la información de cada proyecto.',
+  turno: 'Consultar horarios disponibles y revisar los datos del turno antes de confirmarlo.',
+  nexo: 'Dar seguimiento a las solicitudes, sus responsables y su estado.'
+};
+
+function initShelfDetails(shelf, getFocusFallback) {
+  const dialog = shelf.querySelector('.shelf-modal');
+  const close = dialog.querySelector('.shelf-modal-close');
+  const scroll = dialog.querySelector('.shelf-modal-scroll');
+  const title = dialog.querySelector('#shelf-modal-title');
+  const number = dialog.querySelector('.shelf-modal-number');
+  const category = dialog.querySelector('.shelf-modal-category');
+  const type = dialog.querySelector('.shelf-modal-type');
+  const visual = dialog.querySelector('.shelf-modal-visual');
+  const description = dialog.querySelector('.shelf-modal-description');
+  const content = dialog.querySelector('.shelf-modal-content');
+  let opener;
+  let startedOutside = false;
+
+  function createBlock(label, path, ...body) {
+    const block = document.createElement('div');
+    block.className = 'shelf-modal-block';
+    const heading = document.createElement('h4');
+    heading.append(createShelfIcon(path), label);
+    block.append(heading, ...body);
+    return block;
+  }
+
+  function protectImage(image) {
+    function showFallback() {
+      const fallback = document.createElement('p');
+      fallback.className = 'shelf-modal-image-fallback';
+      fallback.textContent = 'Imagen no disponible. ' + image.alt;
+      image.replaceWith(fallback);
+    }
+    image.addEventListener('error', showFallback, { once: true });
+    if (image.complete && image.currentSrc && !image.naturalWidth) showFallback();
+  }
+
+  function fillDetails(project) {
+    const key = project.card.dataset.project;
+    dialog.dataset.project = key;
+    title.textContent = project.heading.textContent;
+    number.textContent = project.number.textContent;
+    category.textContent = project.category.textContent;
+    type.textContent = project.card.querySelector('.shelf-type').textContent;
+    description.textContent = project.card.querySelector('.shelf-description').textContent;
+
+    const cover = project.card.querySelector('.shelf-visual').cloneNode(true);
+    const image = cover.querySelector('img');
+    if (image) image.loading = 'eager';
+    visual.replaceChildren(cover);
+
+    const goal = document.createElement('p');
+    goal.textContent = shelfProjectObjectives[key];
+    const infrastructure = project.details.querySelector('p');
+    const contribution = document.createElement('p');
+    contribution.textContent = infrastructure
+      ? infrastructure.textContent.replace(/^Infraestructura: (\w)/, (_, initial) => initial.toUpperCase())
+      : 'Maqueta estática en HTML y CSS. Despliegue sin documentar.';
+    const technical = createBlock('Nuestra aportación', 'M12 2l1.9 5.1L19 9l-5.1 1.9L12 16l-1.9-5.1L5 9l5.1-1.9z M5 15v6m-3-3h6m12-5v6m-3-3h6', contribution);
+    if (key === 'armando') technical.append(shelf.querySelector('.shelf-case-gallery').content.cloneNode(true));
+    content.replaceChildren(
+      createBlock('Objetivo', 'M20 11a8 8 0 1 1-7-7 M16 12a4 4 0 1 1-4-4 M12 12l8-8m-4 0h4v4', goal),
+      createBlock('Principales funciones', shelfProjectIcons.nexo, project.details.querySelector('ul').cloneNode(true)),
+      createBlock('Tecnologías', 'M8 7l-5 5 5 5m8-10l5 5-5 5m-3-13l-2 16', project.card.querySelector('.shelf-tech').cloneNode(true)),
+      technical
+    );
+    dialog.querySelectorAll('img').forEach(protectImage);
+  }
+
+  function dismiss() {
+    if (!dialog.hasAttribute('data-expanded')) return;
+    dialog.removeAttribute('data-expanded');
+    Promise.allSettled(dialog.getAnimations().map(animation => animation.finished)).then(() => {
+      if (dialog.open) dialog.close();
+    });
+  }
+
+  function isBackdrop(event) {
+    if (event.target !== dialog) return false;
+    const { left, right, top, bottom } = dialog.getBoundingClientRect();
+    return event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom;
+  }
+
+  close.addEventListener('click', dismiss);
+  dialog.addEventListener('cancel', event => {
+    event.preventDefault();
+    dismiss();
+  });
+  dialog.addEventListener('pointerdown', event => { startedOutside = isBackdrop(event); });
+  dialog.addEventListener('click', event => {
+    if (startedOutside && isBackdrop(event)) dismiss();
+    startedOutside = false;
+  });
+  dialog.addEventListener('close', () => {
+    if (dialog.open || !opener) return;
+    dialog.removeAttribute('data-expanded');
+    const target = opener.closest('[inert], [hidden]') ? getFocusFallback() : opener;
+    target.focus({ preventScroll: true });
+    opener = undefined;
+  });
+  dialog.addEventListener('keydown', event => {
+    if (event.key !== 'Tab') return;
+    const last = content.querySelector('summary') ?? scroll;
+    if (event.shiftKey ? event.target !== close : event.target !== last) return;
+    event.preventDefault();
+    (event.shiftKey ? last : close).focus();
+  });
+
+  return project => {
+    if (dialog.open) return;
+    fillDetails(project);
+    opener = project.trigger;
+    const anchor = opener.getBoundingClientRect();
+    const width = document.documentElement.clientWidth;
+    const height = document.documentElement.clientHeight;
+    const offsetX = Math.max(-34, Math.min(34, (anchor.left + anchor.width / 2 - width / 2) * .15));
+    const offsetY = Math.max(-28, Math.min(28, (anchor.top + anchor.height / 2 - height / 2) * .15));
+    dialog.style.setProperty('--shelf-expand-x', offsetX + 'px');
+    dialog.style.setProperty('--shelf-expand-y', offsetY + 'px');
+    dialog.classList.toggle('shelf-modal--reserve-scrollbar', innerWidth > width);
+    dialog.showModal();
+    scroll.scrollTop = 0;
+    dialog.setAttribute('data-expanded', '');
+  };
+}
+
 function initProjectShelf(shelf) {
   const headingGroup = shelf.querySelector('.shelf-heading');
   const stack = shelf.querySelector('.shelf-stack');
@@ -34,63 +165,11 @@ function initProjectShelf(shelf) {
   let active = 0;
   let mobileExpanded = true;
   let mobileFollowFrame = 0;
-  let openDialog;
-  let opener;
   let desktopPrepared = false;
-
-  function bindDialog(dialog) {
-    const close = dialog.querySelector('.shelf-modal-close');
-    let startedOutside = false;
-    function isOutside(event) {
-      if (event.target !== dialog) return false;
-      const { left, right, top, bottom } = dialog.getBoundingClientRect();
-      return event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom;
-    }
-    dialog.addEventListener('pointerdown', event => { startedOutside = isOutside(event); });
-    dialog.addEventListener('click', event => {
-      if (startedOutside && isOutside(event)) dialog.close();
-    });
-    close.addEventListener('click', () => dialog.close());
-    dialog.addEventListener('close', () => {
-      if (openDialog !== dialog || dialog.open) return;
-      openDialog = undefined;
-      document.body.classList.remove('shelf-modal-open');
-      const project = projects[active];
-      const target = opener.closest('[inert], [hidden]')
-        ? (mobile.matches ? project.mobileToggle : project.heading)
-        : opener;
-      target.focus({ preventScroll: true });
-    });
-    return close;
-  }
-  const legacyClose = bindDialog(modal);
-
-  function fillDialog(dialog, project, separate) {
-    const { heading, details, card } = project;
-    dialog.querySelector('h3').textContent = heading.textContent;
-    const content = dialog.querySelector('.shelf-modal-content');
-    const featuresTitle = document.createElement('h4');
-    featuresTitle.textContent = 'Funcionalidades';
-    const techTitle = document.createElement('h4');
-    techTitle.textContent = 'Tecnologías';
-    content.replaceChildren(featuresTitle, details.querySelector('ul').cloneNode(true), techTitle,
-      card.querySelector('.shelf-tech').cloneNode(true));
-
-    const infrastructure = details.querySelector('p');
-    if (infrastructure || separate) {
-      const title = document.createElement('h4');
-      title.textContent = 'Infraestructura';
-      const description = document.createElement('p');
-      description.textContent = infrastructure?.textContent ?? 'Maqueta estática en HTML y CSS. Despliegue sin documentar.';
-      if (separate) {
-        description.textContent = description.textContent.replace(/^Infraestructura: (\w)/, (_, initial) => initial.toUpperCase());
-      }
-      content.append(title, description);
-    }
-    if (separate && card.dataset.project === 'armando') {
-      content.append(shelf.querySelector('.shelf-case-gallery').content.cloneNode(true));
-    }
-  }
+  const showDetails = initShelfDetails(shelf, () => {
+    const project = projects[active];
+    return mobile.matches ? project.mobileToggle : project.heading;
+  });
 
   const projects = [...stack.querySelectorAll('.shelf-card')].map((card, index) => {
     const heading = card.querySelector('h3');
@@ -101,23 +180,10 @@ function initProjectShelf(shelf) {
     const trigger = document.createElement('button');
     trigger.type = 'button';
     trigger.className = 'shelf-info-button';
-    trigger.textContent = 'Información técnica';
+    trigger.textContent = 'Ver detalles';
     trigger.setAttribute('aria-haspopup', 'dialog');
-    trigger.addEventListener('click', () => {
-      const project = projects[index];
-      const dialog = desktop.matches ? project.dialog : modal;
-      if (desktop.matches) {
-        dialog.classList.toggle('shelf-modal--reserve-scrollbar', innerWidth > document.documentElement.clientWidth);
-      } else {
-        fillDialog(dialog, project, false);
-      }
-      document.body.classList.add('shelf-modal-open');
-      opener = trigger;
-      openDialog = dialog;
-      dialog.showModal();
-      dialog.scrollTop = 0;
-      (project.dialog === dialog ? project.close : legacyClose).focus();
-    });
+    trigger.setAttribute('aria-controls', modal.id);
+    trigger.addEventListener('click', () => showDetails(projects[index]));
     details.replaceWith(trigger);
     heading.tabIndex = -1;
     body.id = heading.id + '-ficha';
@@ -149,7 +215,7 @@ function initProjectShelf(shelf) {
     if (desktopPrepared) return;
     desktopPrepared = true;
     for (const [index, project] of projects.entries()) {
-      const { card, spine, heading, category, number } = project;
+      const { card, spine, heading } = project;
       card.dataset.slot = String(index);
       const name = document.createElement('span');
       name.className = 'shelf-spine-name';
@@ -164,25 +230,6 @@ function initProjectShelf(shelf) {
       icon.classList.add('shelf-spine-icon');
       spine.append(preview, icon);
 
-      const dialog = modal.cloneNode(true);
-      dialog.removeAttribute('open');
-      const title = dialog.querySelector('h3');
-      dialog.id = heading.id + '-detalles';
-      title.id = dialog.id + '-titulo';
-      dialog.setAttribute('aria-labelledby', title.id);
-      dialog.classList.add('shelf-modal--desktop');
-      dialog.querySelector('.shelf-modal-kicker').textContent = number.textContent + ' / ' + category.textContent;
-      fillDialog(dialog, project, true);
-      project.dialog = dialog;
-      project.close = bindDialog(dialog);
-      dialog.addEventListener('keydown', event => {
-        if (event.key !== 'Tab') return;
-        const last = dialog.querySelector('summary') ?? project.close;
-        if (event.shiftKey ? event.target !== project.close : event.target !== last) return;
-        event.preventDefault();
-        (event.shiftKey ? last : project.close).focus();
-      });
-      shelf.append(dialog);
     }
   }
 
@@ -308,12 +355,11 @@ function initProjectShelf(shelf) {
     }
     syncCards();
     for (const project of projects) {
-      project.trigger.textContent = desktop.matches ? 'Ver detalles' : 'Información técnica';
-      if (desktop.matches) {
-        project.trigger.setAttribute('aria-controls', project.dialog.id);
+      const triggerIcon = project.trigger.querySelector('svg');
+      if (desktop.matches && !triggerIcon) {
         project.trigger.append(createShelfIcon('M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20z M12 11v6 M12 7h.01'));
-      } else {
-        project.trigger.removeAttribute('aria-controls');
+      } else if (!desktop.matches) {
+        triggerIcon?.remove();
       }
     }
     if (!focused.isConnected || focused.closest('[inert], [hidden]')) {
@@ -332,7 +378,7 @@ function initProjectShelf(shelf) {
     if (reducedMotion.matches) stack.removeAttribute('data-motion');
   });
   shelf.addEventListener('keydown', event => {
-    if (openDialog?.open || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented) return;
+    if (modal.open || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented) return;
     if (mobile.matches) {
       const index = projects.findIndex(({ mobileToggle }) => mobileToggle === event.target);
       if (index < 0) return;
