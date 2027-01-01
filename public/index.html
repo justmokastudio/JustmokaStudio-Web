@@ -15,7 +15,9 @@
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/sections.css">
   <link rel="stylesheet" href="assets/css/creative.css">
+  <link rel="stylesheet" href="assets/css/projects.css">
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/projects.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -174,19 +176,207 @@
       </div>
     </section>
 
-    <section class="section projects" id="proyectos" aria-labelledby="projects-title">
-      <div class="wrap project-grid">
-        <div class="project-intro">
-          <p class="eyebrow">Portafolio</p>
-          <h2 id="projects-title">Proyectos<em>.</em></h2>
+    <section class="section projects shelf" id="proyectos" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="shelf-heading">
+          <p class="shelf-desktop-copy shelf-kicker">Portafolio</p>
+          <h2 id="projects-title">Proyectos<span class="shelf-desktop-copy"> seleccionados</span><em>.</em></h2>
+          <p class="shelf-desktop-copy shelf-intro">Soluciones digitales reales y conceptuales que muestran nuestra capacidad para diseñar, desarrollar e implementar experiencias web y sistemas de software.</p>
+          <div class="shelf-nav" role="group" aria-label="Navegación de proyectos" hidden>
+            <button class="shelf-prev" type="button" aria-label="Proyecto anterior">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg>
+            </button>
+            <span class="shelf-count" aria-hidden="true">01 / 05</span>
+            <button class="shelf-next" type="button" aria-label="Proyecto siguiente">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </button>
+          </div>
         </div>
-        <div class="project-pending">
-          <p>Selección en preparación.</p>
-          <a class="text-link" href="#proceso">
-            Conoce nuestro proceso <svg width="18" height="18" aria-hidden="true"><use href="#down"/></svg>
-          </a>
+        <div class="shelf-stack">
+          <article class="shelf-card" data-project="armando" aria-labelledby="project-armando">
+            <div class="shelf-body">
+              <div class="shelf-copy">
+                <div class="shelf-meta"><span class="shelf-number">01</span><span class="shelf-category">Sistema de software</span></div>
+                <span class="shelf-type">PROYECTO REAL</span>
+                <h3 id="project-armando">Armando Faros</h3>
+              </div>
+              <div class="shelf-visual">
+                <figure class="shelf-shot shelf-image">
+                  <img src="assets/projects/armando-faros/armando-faros-inventory.webp" width="1887" height="939"
+                    loading="lazy" decoding="async" alt="Catálogo de faros con fotografías de las piezas, códigos, disponibilidad y almacenes.">
+                  <figcaption>Inventario</figcaption>
+                </figure>
+              </div>
+              <div class="shelf-info">
+                <p class="shelf-description">Sistema de gestión de inventario para una tienda de autopartes especializada en iluminación automotriz.</p>
+                <details class="shelf-features">
+                  <summary>Funcionalidades e infraestructura</summary>
+                  <ul>
+                    <li>Registro de productos.</li>
+                    <li>Alertas de stock.</li>
+                    <li>Generación automática de códigos.</li>
+                    <li>Reportes.</li>
+                    <li>Panel administrativo de autogestión.</li>
+                    <li>Gestión de catálogos y almacenes.</li>
+                    <li>Registro de movimientos de inventario.</li>
+                  </ul>
+                  <p>Infraestructura: despliegue y configuración de base de datos.</p>
+                </details>
+                <ul class="shelf-tech" aria-label="Tecnologías utilizadas">
+                  <li>Next.js</li><li>TypeScript</li><li>JavaScript</li><li>Node.js</li>
+                  <li>PostgreSQL</li><li>Tailwind CSS</li><li>HTML</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+          <article class="shelf-card" data-project="mercado" aria-labelledby="project-mercado">
+            <div class="shelf-body">
+              <div class="shelf-copy">
+                <div class="shelf-meta"><span class="shelf-number">02</span><span class="shelf-category">Ecommerce</span></div>
+                <span class="shelf-type">CONCEPTO DEMOSTRATIVO</span>
+                <h3 id="project-mercado">Mercado Raíz</h3>
+              </div>
+              <div class="shelf-visual">
+                <div class="shelf-demo shelf-demo--mercado" role="img" aria-label="Vista conceptual de una tienda de productos de temporada">
+                  <span class="demo-brand">Mercado Raíz</span>
+                  <div class="demo-content">
+                    <strong>Despensa de temporada</strong>
+                    <ul><li>Frutas</li><li>Hortalizas</li><li>Granos</li></ul>
+                  </div>
+                </div>
+              </div>
+              <div class="shelf-info">
+                <p class="shelf-description">Una tienda online para recorrer la despensa de temporada y preparar la cesta de la compra.</p>
+                <ul class="shelf-tech" aria-label="Tecnologías de la maqueta"><li>HTML</li><li>CSS</li></ul>
+                <details class="shelf-features">
+                  <summary>Explorar el concepto</summary>
+                  <ul>
+                    <li>Catálogo organizado por familia de alimentos.</li>
+                    <li>Ficha de producto con opciones de cantidad.</li>
+                    <li>Cesta de compra con revisión del pedido.</li>
+                  </ul>
+                </details>
+              </div>
+            </div>
+          </article>
+          <article class="shelf-card" data-project="norte" aria-labelledby="project-norte">
+            <div class="shelf-body">
+              <div class="shelf-copy">
+                <div class="shelf-meta"><span class="shelf-number">03</span><span class="shelf-category">Sitio corporativo</span></div>
+                <span class="shelf-type">CONCEPTO DEMOSTRATIVO</span>
+                <h3 id="project-norte">Norte Arquitectura</h3>
+              </div>
+              <div class="shelf-visual">
+                <div class="shelf-demo shelf-demo--norte" role="img" aria-label="Vista conceptual de un índice editorial de arquitectura">
+                  <span class="demo-brand">Norte Arquitectura</span>
+                  <div class="demo-content">
+                    <strong>Índice de proyectos</strong>
+                    <ul><li>Vivienda</li><li>Interiores</li><li>Espacio público</li></ul>
+                  </div>
+                </div>
+              </div>
+              <div class="shelf-info">
+                <p class="shelf-description">Un sitio para un estudio de arquitectura. El índice reúne sus líneas de trabajo y da paso a una lectura pausada de cada obra.</p>
+                <ul class="shelf-tech" aria-label="Tecnologías de la maqueta"><li>HTML</li><li>CSS</li></ul>
+                <details class="shelf-features">
+                  <summary>Explorar el concepto</summary>
+                  <ul>
+                    <li>Índice de obras por tipología.</li>
+                    <li>Ficha editorial para planos, fotografías y memoria del proyecto.</li>
+                    <li>Presentación del estudio y contacto.</li>
+                  </ul>
+                </details>
+              </div>
+            </div>
+          </article>
+          <article class="shelf-card" data-project="turno" aria-labelledby="project-turno">
+            <div class="shelf-body">
+              <div class="shelf-copy">
+                <div class="shelf-meta"><span class="shelf-number">04</span><span class="shelf-category">Aplicación web</span></div>
+                <span class="shelf-type">CONCEPTO DEMOSTRATIVO</span>
+                <h3 id="project-turno">Turno Claro</h3>
+              </div>
+              <div class="shelf-visual">
+                <div class="shelf-demo shelf-demo--turno" role="img" aria-label="Vista conceptual de una agenda de reservas">
+                  <span class="demo-brand">Turno Claro</span>
+                  <div class="demo-content">
+                    <strong>Elige tu horario</strong>
+                    <ul><li>Mañana</li><li>Mediodía</li><li>Tarde</li></ul>
+                  </div>
+                </div>
+              </div>
+              <div class="shelf-info">
+                <p class="shelf-description">Una plataforma de reservas que acompaña la elección de un servicio, desde la consulta de disponibilidad hasta la confirmación del turno.</p>
+                <ul class="shelf-tech" aria-label="Tecnologías de la maqueta"><li>HTML</li><li>CSS</li></ul>
+                <details class="shelf-features">
+                  <summary>Explorar el concepto</summary>
+                  <ul>
+                    <li>Selección de servicio y fecha.</li>
+                    <li>Consulta de franjas disponibles.</li>
+                    <li>Revisión de la cita antes de confirmarla.</li>
+                  </ul>
+                </details>
+              </div>
+            </div>
+          </article>
+          <article class="shelf-card" data-project="nexo" aria-labelledby="project-nexo">
+            <div class="shelf-body">
+              <div class="shelf-copy">
+                <div class="shelf-meta"><span class="shelf-number">05</span><span class="shelf-category">Sistema de software</span></div>
+                <span class="shelf-type">CONCEPTO DEMOSTRATIVO</span>
+                <h3 id="project-nexo">Nexo Operaciones</h3>
+              </div>
+              <div class="shelf-visual">
+                <div class="shelf-demo shelf-demo--nexo" role="img" aria-label="Vista conceptual de un flujo de operaciones administrativas">
+                  <span class="demo-brand">Nexo Operaciones</span>
+                  <div class="demo-content">
+                    <strong>Flujo de trabajo</strong>
+                    <ul><li>Solicitudes</li><li>En curso</li><li>Archivo</li></ul>
+                  </div>
+                </div>
+              </div>
+              <div class="shelf-info">
+                <p class="shelf-description">Un espacio de gestión administrativa para seguir las solicitudes de un equipo, consultar responsables y revisar en qué estado está cada tarea.</p>
+                <ul class="shelf-tech" aria-label="Tecnologías de la maqueta"><li>HTML</li><li>CSS</li></ul>
+                <details class="shelf-features">
+                  <summary>Explorar el concepto</summary>
+                  <ul>
+                    <li>Bandeja de solicitudes por estado.</li>
+                    <li>Asignación de tareas y responsables.</li>
+                    <li>Historial de cambios por solicitud.</li>
+                  </ul>
+                </details>
+              </div>
+            </div>
+          </article>
         </div>
+        <div class="shelf-position" role="group" aria-label="Elegir proyecto" hidden></div>
+        <div class="shelf-controls" hidden></div>
+        <p class="shelf-announcement" role="status" aria-atomic="true"></p>
       </div>
+      <dialog class="shelf-modal" aria-labelledby="shelf-modal-title">
+        <div class="shelf-modal-panel">
+          <button class="shelf-modal-close" type="button" aria-label="Cerrar información del proyecto">×</button>
+          <p class="shelf-modal-kicker">Ficha del proyecto</p>
+          <h3 id="shelf-modal-title"></h3>
+          <div class="shelf-modal-content"></div>
+        </div>
+      </dialog>
+      <template class="shelf-case-gallery">
+        <details class="shelf-modal-gallery">
+          <summary>Capturas del sistema</summary>
+          <figure>
+            <img src="assets/projects/armando-faros/armando-faros-dashboard.webp" loading="lazy" decoding="async"
+              alt="Panel de indicadores del inventario de Armando Faros.">
+            <figcaption>Panel de inventario</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/projects/armando-faros/armando-faros-admin.webp" loading="lazy" decoding="async"
+              alt="Vista del panel administrativo de Armando Faros.">
+            <figcaption>Administración</figcaption>
+          </figure>
+        </details>
+      </template>
     </section>
 
     <section class="section about" id="nosotros" aria-labelledby="studio-title">

@@ -13,6 +13,7 @@ No requiere Node.js, paquetes, API key, servidor backend ni instalación de depe
 - public/index.html: página principal y contenidos.
 - public/assets/css/styles.css y sections.css describen la identidad, la portada, las secciones y la página de privacidad.
 - public/assets/js/main.js: menú móvil y formulario WhatsApp.
+- Proyectos usa `public/assets/css/projects.css`, `public/assets/js/projects.js` y las capturas de `public/assets/projects/armando-faros/`. En escritorio, la repisa funciona como un acordeón horizontal. [Informe T023](agency/reports/PRJ-002-T023/INFORME.md).
 - public/assets/img/logo.webp es el logotipo oficial sin modificar. Aparece en cabecera, pie y pestaña. Se conserva el icono anterior en public/assets/favicon.svg sin enlazarlo.
 - public/assets/img/pliegue*.webp contiene dos tamaños de la ilustración de portada.
 - public/assets/fonts/ incluye DM Sans y Source Serif 4 en WOFF2 con sus licencias OFL.
@@ -26,7 +27,7 @@ WhatsApp: +51 977 320 912. Correo: justmokastudio@gmail.com. Instagram: @justmok
 El formulario valida datos en el navegador y prepara un mensaje en WhatsApp; no envía correos ni almacena consultas. El usuario confirma el envío en WhatsApp. No requiere backend. El enlace abre WhatsApp con el mensaje preparado, por lo que los datos pasan a ese servicio. No introducir información confidencial.
 
 ## Pendientes antes de publicar
-- Sustituir el estado provisional del portafolio por proyectos reales e imágenes autorizadas.
+- Revisar con Dirección la interacción de la repisa de escritorio. [Informe y capturas de T023](agency/reports/PRJ-002-T023/INFORME.md).
 - Confirmar contenidos, identidad, dominio y hosting. justmokastudio.com es deseado, no adquirido ni verificado.
 - Revisar información de privacidad conforme al tratamiento real, identidad del responsable y alojamiento.
 - Agregar canonical, URL de Open Graph y sitemap cuando se confirme el dominio. No se ha incluido un sitemap ficticio.

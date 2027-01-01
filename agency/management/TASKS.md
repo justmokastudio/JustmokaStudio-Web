@@ -1,5 +1,30 @@
 # Registro de tareas — PRJ-002
 
+## PRJ-002-T023 — Refinamiento de Moka Interactive Shelf
+
+- **Estado.** Entrega local para revisión de Dirección.
+- **Alcance.** Acordeón horizontal de escritorio según el video de Dirección, con una ficha activa, realce al pasar el puntero y soporte de teclado.
+- **Evidencia.** [Informe, QA y capturas de escritorio](../reports/PRJ-002-T023/INFORME.md).
+
+## PRJ-002-T022 — Moka Interactive Shelf Desktop
+
+- **Estado.** Implementación local y QA completados. Pendiente de aprobación visual del Director General.
+- **Alcance.** Repisa interactiva de cinco proyectos desde 1024 px según `agency/design/moka-interactive-shelf-reference.png`, con ficha por proyecto y capturas reales de Armando Faros.
+- **Evidencia.** [Informe, QA y capturas de escritorio](../reports/PRJ-002-T022/INFORME.md).
+
+## PRJ-002-T020 — Simplificación visual de Proyectos
+
+- **Alcance.** Eliminar la galería interna y dejar una única imagen principal por proyecto, conservando la repisa de escritorio, las tarjetas apiladas móviles y la navegación general.
+- **Ejecución.** Armando Faros usa `armando-faros-inventory.webp`. Los cuatro proyectos conceptuales mantienen una portada visual y la etiqueta `CONCEPTO DEMOSTRATIVO`.
+- **Estado.** Implementada y verificada en Chrome local. Pendiente de aprobación visual del Director General.
+- **Evidencia.** [Informe, QA y capturas](../reports/PRJ-002-T020/INFORME.md).
+
+## PRJ-002-T019 — Proyectos · Moka Project Shelf
+
+- **Alcance.** Implementar la repisa adaptable, documentar los recursos y entregar capturas locales de la sección.
+- **Contenido.** Armando Faros es el proyecto real. Las otras cuatro fichas se presentan como conceptos demostrativos.
+- **Validación.** Dirección debe revisar la composición en escritorio y móvil. [Informe de implementación](../reports/PRJ-002-T019/INFORME.md).
+
 ## PRJ-002-T018 — Compactación definitiva del Bento en escritorio
 
 - **Alcance.** Reorganización horizontal y compactación de las seis tarjetas de Servicios en escritorio. La versión móvil aprobada y el anclaje de T017 quedan preservados.
@@ -80,7 +105,7 @@
 
 ## Próximas tareas sugeridas
 
-- Añadir proyectos reales al portafolio cuando se entreguen contenido e imágenes autorizadas.
+- Revisar la nueva interacción de la repisa de escritorio con el Director General.
 - Ampliar pruebas de navegador a otros motores, dispositivos físicos y lectores de pantalla.
 - Revisar textos y privacidad antes de cualquier publicación.
 - Confirmar dominio y alojamiento como decisión de negocio; requiere autorización antes de contratar o publicar.

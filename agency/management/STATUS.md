@@ -1,4 +1,32 @@
-# Estado actual — PRJ-002-T018 · Compactación de escritorio
+# Estado actual — PRJ-002-T023 · Refinamiento de Moka Interactive Shelf
+
+La repisa de escritorio usa un acordeón horizontal basado en el video de Dirección. La fila redistribuye el ancho entre sus cinco tarjetas y conserva el orden. [Informe, QA y capturas](../reports/PRJ-002-T023/INFORME.md).
+
+---
+
+# Histórico — PRJ-002-T022 · Moka Interactive Shelf Desktop
+
+La sección Proyectos usa la referencia de Dirección desde 1024 px. Incluye la ficha principal, cuatro paneles intercambiables, una base nogal y cinco modales de detalle. La aprobación visual del Director General queda pendiente. [Informe, QA y capturas](../reports/PRJ-002-T022/INFORME.md).
+
+---
+
+# Histórico — PRJ-002-T020 · Simplificación visual de Proyectos
+
+T020 retiró la galería interna y los tabs de capturas. Armando Faros usa una única imagen principal y los cuatro conceptos conservan una única portada visual. Chrome local verificó ocho tamaños, teclado, tacto, movimiento reducido y ausencia de overflow. La aprobación visual de Dirección queda pendiente.
+
+[Informe y capturas de T020](../reports/PRJ-002-T020/INFORME.md).
+
+---
+
+# Histórico — PRJ-002-T019 · Moka Project Shelf
+
+La sección Proyectos reúne un sistema real y cuatro conceptos demostrativos. QA verificó las cinco fichas en ocho tamaños de Chrome y confirmó la corrección del desbordamiento que afectaba al control «Proyecto siguiente» a 320 px. Quedan pendientes el cotejo con la referencia visual de Dirección y su aprobación.
+
+[Entrega de Proyectos](../reports/PRJ-002-T019/INFORME.md).
+
+---
+
+# Histórico — PRJ-002-T018 · Compactación de escritorio
 
 **31 de diciembre de 2026.** T018 compactó la cuadrícula Bento solo en escritorio. La versión móvil aprobada en T017, el encabezado y los anclajes permanecen sin cambios. La aprobación visual definitiva queda pendiente.
 

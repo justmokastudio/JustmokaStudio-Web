@@ -24,7 +24,7 @@
 - La cabecera usa el símbolo aprobado `public/assets/img/logo-v2-sin-fondo.webp` y la composición B, `justmokastudio.` en una línea. El pie y el favicon usan `public/assets/img/logo.webp`.
 - El boceto privado `agency/design/hero-reference.webp` guía la composición. El fondo y los personajes se sirven por separado desde `public/assets/img/hero/`. Space Grotesk e Inter son locales y se aplican únicamente en la zona de T013.
 - Español activo. La opción EN permanecerá bloqueada hasta contar con traducciones completas aprobadas.
-- Portafolio con estado provisional. Para cada trabajo se necesitan autorización de publicación, nombre, alcance, descripción y material visual con derechos de uso.
+- La repisa de escritorio presenta Armando Faros con las capturas aportadas y conserva las portadas y descripciones de Mercado Raíz, Norte Arquitectura, Turno Claro y Nexo Operaciones. Las tarjetas comparten una fila de ancho adaptable y cada proyecto abre su ficha de detalles dentro del sitio. [Entrega de T023](../reports/PRJ-002-T023/INFORME.md).
 - El formulario utiliza el servicio elegido, la idea y un nombre opcional. El enlace comparte el texto con WhatsApp al abrirlo. El visitante decide si envía el mensaje al estudio.
 - No atribuir trabajos, testimonios ni resultados que no hayan sido proporcionados y confirmados.
 

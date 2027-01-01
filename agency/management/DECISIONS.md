@@ -1,5 +1,13 @@
 ﻿# Registro de decisiones — PRJ-002
 
+## D-022 — Acordeón horizontal de Proyectos
+
+La corrección de T023 sigue el video de Dirección. Desde 1024 px, las fichas conservan su orden en una fila Flexbox y reparten el ancho disponible. La ficha activa anterior se contrae mientras se abre la siguiente. Los paneles, las flechas y los indicadores siguen disponibles.
+
+## D-021 — Referencia de la repisa de Proyectos en escritorio
+
+La referencia `agency/design/moka-interactive-shelf-reference.png` rige la composición de T022 desde 1024 px, el punto de corte de la navegación de escritorio. La ficha activa y el panel elegido intercambian posiciones. Flechas y teclado recorren el orden original de los cinco proyectos. La aceptación visual corresponde al Director General.
+
 ## D-020 — Compactación definitiva de Bento en escritorio
 
 T018 limita la compactación a `@media (min-width: 1100px)`. Las tarjetas se reorganizan horizontalmente para aprovechar sus imágenes y eliminar espacio interior. La versión móvil aprobada en T017, el anclaje de Servicios, la cabecera, la portada y las demás secciones quedan protegidos.
