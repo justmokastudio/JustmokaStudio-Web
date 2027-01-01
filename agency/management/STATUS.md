@@ -1,6 +1,12 @@
-# Estado actual — PRJ-002-T024 · Mobile Stacked Project Shelf
+# Estado actual — Orden PRJ-002-T023 · Moka Vertical Expand
 
-En móvil, los cinco proyectos forman una pila que avanza con el desplazamiento vertical. El acordeón aprobado de escritorio sigue vigente desde 1024 px. [Informe, QA y capturas](../reports/PRJ-002-T024/INFORME.md).
+La sección móvil de Proyectos presenta un acordeón vertical hasta 699 px. Armando Faros abre la sección y las cinco fichas conservan su orden y su información técnica. La aprobación visual del Director General está pendiente. [Informe, QA y capturas](../reports/PRJ-002-T023-moka-vertical-expand/INFORME.md).
+
+---
+
+# Histórico — PRJ-002-T024 · Mobile Stacked Project Shelf
+
+En móvil, los cinco proyectos forman una pila que avanza con el desplazamiento vertical. Las capturas de control de tableta y escritorio coincidieron con T023. La entrega local está lista para revisión visual de Dirección. [Informe, QA y capturas](../reports/PRJ-002-T024/INFORME.md).
 
 ---
 

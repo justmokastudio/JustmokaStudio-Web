@@ -29,16 +29,14 @@ function initProjectShelf(shelf) {
   const announcement = shelf.querySelector('.shelf-announcement');
   const modal = shelf.querySelector('.shelf-modal');
   const desktop = window.matchMedia('(min-width: 1024px)');
-  const mobile = window.matchMedia('(max-width: 699px)');
+  const mobile = window.matchMedia('(width < 700px)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let active = 0;
+  let mobileExpanded = true;
+  let mobileFollowFrame = 0;
   let openDialog;
   let opener;
   let desktopPrepared = false;
-  let mobileResize;
-  let mobileAnchors = [];
-  let mobileFrame = 0;
-  let mobileScrollPending = false;
 
   function bindDialog(dialog) {
     const close = dialog.querySelector('.shelf-modal-close');
@@ -57,7 +55,10 @@ function initProjectShelf(shelf) {
       if (openDialog !== dialog || dialog.open) return;
       openDialog = undefined;
       document.body.classList.remove('shelf-modal-open');
-      const target = opener.closest('[inert], [hidden]') ? projects[active].heading : opener;
+      const project = projects[active];
+      const target = opener.closest('[inert], [hidden]')
+        ? (mobile.matches ? project.mobileToggle : project.heading)
+        : opener;
       target.focus({ preventScroll: true });
     });
     return close;
@@ -185,6 +186,73 @@ function initProjectShelf(shelf) {
     }
   }
 
+  function keepMobileToggleVisible(toggle, closingPanel) {
+    // Compensa solo la parte de la contracción que ocultaría el botón bajo la cabecera fija.
+    const limit = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 8;
+    let lastScroll = window.scrollY;
+    function follow() {
+      if (window.scrollY > lastScroll + 1) return;
+      const top = toggle.getBoundingClientRect().top;
+      if (top < limit) window.scrollBy({ top: top - limit, behavior: 'instant' });
+      lastScroll = window.scrollY;
+      if (closingPanel.getAnimations().length) mobileFollowFrame = requestAnimationFrame(follow);
+    }
+    mobileFollowFrame = requestAnimationFrame(follow);
+  }
+
+  function syncMobileLayout() {
+    cancelAnimationFrame(mobileFollowFrame);
+    mobileExpanded = true;
+    for (const [index, project] of projects.entries()) {
+      const { body, card, heading, number, category } = project;
+      if (mobile.matches && !project.mobilePanel?.isConnected) {
+        if (!project.mobileToggle) {
+          const title = document.createElement('h3');
+          title.className = 'shelf-mobile-heading';
+          title.id = heading.id + '-movil';
+          const toggle = document.createElement('button');
+          toggle.type = 'button';
+          toggle.className = 'shelf-mobile-toggle';
+          toggle.setAttribute('aria-controls', body.id);
+          const ordinal = number.cloneNode(true);
+          ordinal.setAttribute('aria-hidden', 'true');
+          const label = document.createElement('span');
+          label.className = 'shelf-mobile-label';
+          const name = document.createElement('span');
+          name.className = 'shelf-mobile-name';
+          name.textContent = heading.textContent;
+          label.append(category.cloneNode(true), name);
+          const icon = document.createElement('span');
+          icon.className = 'shelf-mobile-icon';
+          icon.setAttribute('aria-hidden', 'true');
+          toggle.append(ordinal, label, icon);
+          title.append(toggle);
+
+          const panel = document.createElement('div');
+          panel.className = 'shelf-mobile-panel';
+          toggle.addEventListener('click', () => {
+            cancelAnimationFrame(mobileFollowFrame);
+            const previous = projects[active];
+            const top = toggle.getBoundingClientRect().top;
+            const follow = mobileExpanded && index > active && top >= 0 && top < window.innerHeight;
+            if (previous.body.contains(document.activeElement)) toggle.focus({ preventScroll: true });
+            mobileExpanded = index !== active || !mobileExpanded;
+            select(index);
+            if (follow) keepMobileToggleVisible(toggle, previous.mobilePanel);
+          });
+          Object.assign(project, { mobileTitle: title, mobileToggle: toggle, mobilePanel: panel });
+        }
+        project.mobilePanel.append(body);
+        card.append(project.mobileTitle, project.mobilePanel);
+        card.setAttribute('aria-labelledby', project.mobileTitle.id);
+      } else if (!mobile.matches && project.mobilePanel?.isConnected) {
+        project.mobilePanel.replaceWith(body);
+        project.mobileTitle.remove();
+        card.setAttribute('aria-labelledby', heading.id);
+      }
+    }
+  }
+
   function syncCards() {
     for (const [index, project] of projects.entries()) {
       const current = index === active;
@@ -192,13 +260,14 @@ function initProjectShelf(shelf) {
       project.card.dataset.depth = String((index - active + projects.length) % projects.length);
       project.card.toggleAttribute('data-active', desktop.matches && current);
       project.body.hidden = !desktop.matches && secondary;
-      project.body.inert = desktop.matches && secondary;
+      project.body.inert = mobile.matches ? !current || !mobileExpanded : desktop.matches && secondary;
       project.spine.hidden = mobile.matches || (!desktop.matches && current);
       project.spine.inert = desktop.matches && current;
+      if (mobile.matches) project.mobileToggle.setAttribute('aria-expanded', String(!project.body.inert));
     }
   }
 
-  function select(index, focus, fromScroll = false) {
+  function select(index, focus) {
     const previous = projects[active];
     const focusWasInCard = previous.body.contains(document.activeElement);
     const selected = (index + projects.length) % projects.length;
@@ -212,10 +281,7 @@ function initProjectShelf(shelf) {
     project.dot.setAttribute('aria-current', 'true');
     const number = String(active + 1).padStart(2, '0');
     count.textContent = number + ' / ' + String(projects.length).padStart(2, '0');
-    if (fromScroll) return;
-    if (mobile.matches && mobileAnchors.length) {
-      scrollToMobileProject(active, reducedMotion.matches ? 'instant' : 'smooth');
-    }
+    if (mobile.matches) return;
     if (focus === 'dot') project.dot.focus({ preventScroll: true });
     if (focus === 'heading' || (focusWasInCard && previous !== project)) {
       project.heading.focus({ preventScroll: true });
@@ -225,89 +291,11 @@ function initProjectShelf(shelf) {
     }
   }
 
-  function updateMobileSelection() {
-    mobileFrame = 0;
-    if (mobileScrollPending || !mobileAnchors.length) return;
-    const stackTop = stack.getBoundingClientRect().top;
-    const index = mobileAnchors.findLastIndex(({ offset, top }) => stackTop + offset <= top + 1);
-    if (Math.max(0, index) !== active) select(Math.max(0, index), undefined, true);
-  }
-
-  function queueMobileSelection() {
-    if (!mobileFrame) mobileFrame = requestAnimationFrame(updateMobileSelection);
-  }
-
-  function finishMobileScroll() {
-    mobileScrollPending = false;
-    queueMobileSelection();
-  }
-
-  function measureMobileCards() {
-    const style = getComputedStyle(stack);
-    const header = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-    const clearance = parseFloat(style.getPropertyValue('--shelf-mobile-clearance'));
-    const step = parseFloat(style.getPropertyValue('--shelf-mobile-layer-step'));
-    let offset = 0;
-    mobileAnchors = projects.map(({ card }, index) => {
-      offset += parseFloat(getComputedStyle(card).marginTop) || 0;
-      const height = card.offsetHeight;
-      const anchor = { offset, height, top: header + clearance + index * step };
-      offset += height;
-      return anchor;
-    });
-    for (const [index, { card }] of projects.entries()) {
-      card.style.setProperty('--shelf-mobile-height', mobileAnchors[index].height + 'px');
-    }
-    queueMobileSelection();
-  }
-
-  function scrollToMobileProject(index, behavior, focused) {
-    const { offset, top } = mobileAnchors[index];
-    const naturalTop = window.scrollY + stack.getBoundingClientRect().top + offset;
-    let destination = naturalTop - top;
-    if (focused) {
-      const relativeBottom = focused.getBoundingClientRect().bottom - projects[index].card.getBoundingClientRect().top;
-      destination = Math.max(destination, naturalTop + relativeBottom - window.innerHeight + 16);
-    }
-    mobileScrollPending = behavior === 'smooth' && 'onscrollend' in window && Math.abs(destination - window.scrollY) > 1;
-    window.scrollTo({ top: destination, behavior });
-  }
-
-  function trackMobileCards() {
-    mobileResize?.disconnect();
-    window.removeEventListener('scroll', queueMobileSelection);
-    window.removeEventListener('scrollend', finishMobileScroll);
-    window.removeEventListener('resize', measureMobileCards);
-    cancelAnimationFrame(mobileFrame);
-    mobileFrame = 0;
-    mobileScrollPending = false;
-    mobileAnchors = [];
-    if (!mobile.matches) {
-      for (const { card } of projects) {
-        if (!card.hasAttribute('data-mobile-stack')) continue;
-        card.removeAttribute('data-mobile-stack');
-        card.style.removeProperty('--shelf-mobile-layer');
-        card.style.removeProperty('--shelf-mobile-height');
-      }
-      return;
-    }
-    for (const [index, { card }] of projects.entries()) {
-      card.setAttribute('data-mobile-stack', '');
-      card.style.setProperty('--shelf-mobile-layer', index);
-    }
-    measureMobileCards();
-    if ('ResizeObserver' in window) {
-      mobileResize = new ResizeObserver(measureMobileCards);
-      for (const { card } of projects) mobileResize.observe(card);
-    }
-    window.addEventListener('scroll', queueMobileSelection, { passive: true });
-    window.addEventListener('scrollend', finishMobileScroll);
-    window.addEventListener('resize', measureMobileCards);
-  }
-
   function syncLayout() {
     const focused = document.activeElement;
-    shelf.classList.toggle('is-mobile', mobile.matches);
+    syncMobileLayout();
+    nav.hidden = mobile.matches;
+    position.hidden = mobile.matches;
     if (desktop.matches) {
       prepareDesktop();
       controls.hidden = false;
@@ -328,40 +316,45 @@ function initProjectShelf(shelf) {
         project.trigger.removeAttribute('aria-controls');
       }
     }
-    if (focused.closest('[inert], [hidden]')) projects[active].heading.focus({ preventScroll: true });
-    else if (nav.contains(focused) || position.contains(focused)) focused.focus({ preventScroll: true });
-    if (shelf.classList.contains('is-ready')) trackMobileCards();
+    if (!focused.isConnected || focused.closest('[inert], [hidden]')) {
+      const target = mobile.matches ? projects[active].mobileToggle : projects[active].heading;
+      target.focus({ preventScroll: true });
+    }
+    else if (nav.contains(focused) || position.contains(focused) ||
+      (stack.contains(focused) && focused !== document.activeElement)) {
+      focused.focus({ preventScroll: true });
+    }
   }
 
   nav.querySelector('.shelf-prev').addEventListener('click', () => select(active - 1));
   nav.querySelector('.shelf-next').addEventListener('click', () => select(active + 1));
   reducedMotion.addEventListener('change', () => {
     if (reducedMotion.matches) stack.removeAttribute('data-motion');
-    if (mobile.matches) finishMobileScroll();
   });
   shelf.addEventListener('keydown', event => {
     if (openDialog?.open || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented) return;
+    if (mobile.matches) {
+      const index = projects.findIndex(({ mobileToggle }) => mobileToggle === event.target);
+      if (index < 0) return;
+      const indices = { ArrowUp: index - 1, ArrowDown: index + 1, Home: 0, End: projects.length - 1 };
+      if (!Object.hasOwn(indices, event.key)) return;
+      event.preventDefault();
+      const next = (indices[event.key] + projects.length) % projects.length;
+      projects[next].mobileToggle.focus();
+      return;
+    }
     const indices = { ArrowLeft: active - 1, ArrowRight: active + 1, Home: 0, End: projects.length - 1 };
     if (!Object.hasOwn(indices, event.key)) return;
     event.preventDefault();
     const focus = position.contains(event.target) ? 'dot' : undefined;
     select(indices[event.key], event.target.closest('.shelf-spine') ? 'heading' : focus);
   });
-  stack.addEventListener('focusin', event => {
-    if (!mobileAnchors.length || !event.target.matches(':focus-visible')) return;
-    const index = projects.findIndex(({ card }) => card.contains(event.target));
-    if (index < 0) return;
-    const rect = event.target.getBoundingClientRect();
-    const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
-    if (!event.target.contains(hit)) scrollToMobileProject(index, 'instant', event.target);
-  });
-
   // Permite deslizar sobre la imagen ampliable sin abrirla al terminar el gesto.
   let start = null;
   let swiped = false;
   stack.addEventListener('pointerdown', event => {
     swiped = false;
-    start = !desktop.matches && event.isPrimary && event.pointerType === 'touch'
+    start = !mobile.matches && !desktop.matches && event.isPrimary && event.pointerType === 'touch'
       ? { x: event.clientX, y: event.clientY, id: event.pointerId }
       : null;
   });
@@ -384,10 +377,7 @@ function initProjectShelf(shelf) {
 
   syncLayout();
   select(0);
-  nav.hidden = false;
-  position.hidden = false;
   shelf.classList.add('is-ready');
-  trackMobileCards();
   mobile.addEventListener('change', syncLayout);
   desktop.addEventListener('change', syncLayout);
 }

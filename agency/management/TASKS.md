@@ -1,7 +1,15 @@
 # Registro de tareas — PRJ-002
 
+## Orden PRJ-002-T023 — Moka Vertical Expand
+
+- **Estado.** Implementación local lista para revisión visual y aprobación del Director General.
+- **Alcance.** Acordeón vertical de cinco proyectos hasta 699 px, con Armando Faros abierto al cargar, controles de teclado y respeto por la preferencia de movimiento reducido.
+- **Trazabilidad.** La orden comparte el código T023 con el refinamiento de la repisa de escritorio. Se identifica por su nombre y cuenta con un expediente propio.
+- **Evidencia.** [Informe, QA y capturas](../reports/PRJ-002-T023-moka-vertical-expand/INFORME.md).
+
 ## PRJ-002-T024 — Mobile Stacked Project Shelf
 
+- **Estado.** Implementación y QA local completados. Entrega para revisión visual de Dirección.
 - **Alcance.** Pila de cinco proyectos vinculada al desplazamiento vertical hasta 699 px, siguiendo el video de Dirección.
 - **Responsables.** Frontend (04), implementación. QA y Ciberseguridad (07), verificación responsive. Codex, integración y entrega.
 - **Evidencia.** [Informe, QA y capturas](../reports/PRJ-002-T024/INFORME.md).
