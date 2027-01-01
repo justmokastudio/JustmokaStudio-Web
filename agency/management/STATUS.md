@@ -1,6 +1,37 @@
-# Estado actual — PRJ-002-T015 · Ajustes finales del Hero
+# Estado actual — PRJ-002-T018 · Compactación de escritorio
 
-**31 de diciembre de 2026.** Dirección aprobó definitivamente el símbolo v2 y `justmokastudio.`. La portada de T015 se completó en local y queda pendiente de revisión visual antes de avanzar a Servicios.
+**31 de diciembre de 2026.** T018 compactó la cuadrícula Bento solo en escritorio. La versión móvil aprobada en T017, el encabezado y los anclajes permanecen sin cambios. La aprobación visual definitiva queda pendiente.
+
+- Desarrollo web usa una composición horizontal con texto a la izquierda e imagen a la derecha. Diseño, Ecommerce y los tres bloques inferiores redujeron sus alturas interiores.
+- Chrome local verificó 1024, 1280, 1366, 1440 y 1920 px, además de la comparación móvil a 390 px. QA confirmó ausencia de solapes, overflow y regresiones del Header, Hero y demás secciones.
+- [Informe y capturas de T018](../reports/PRJ-002-T018/INFORME.md).
+
+---
+
+# Histórico — PRJ-002-T017 · Refinamiento visual de Servicios
+
+**31 de diciembre de 2026.** T017 compactó Servicios sin modificar el Header, Navbar, Hero ni las demás secciones. La aprobación visual definitiva de Servicios queda pendiente.
+
+- Se eliminó la etiqueta superior únicamente dentro de Servicios. El título y la descripción conservan los textos aprobados.
+- El anclaje de `#servicios` respeta la reserva global de la cabecera sin compensaciones duplicadas. El H2 queda a 32 px de la cabecera en los recorridos de Hero y Navbar.
+- La altura de Servicios pasó de 2.502 a 2.371 px a 320 px, de 1.293 a 1.191 px a 768 px y de 1.542 a 1.290 px a 1440 px.
+- [Informe y capturas de T017](../reports/PRJ-002-T017/INFORME.md).
+
+---
+
+# Histórico — PRJ-002-T016 · Servicios
+
+**31 de diciembre de 2026.** Moka Realistic Bento está implementada en `public/` y queda pendiente de aprobación visual del Director General.
+
+- Desarrollo web ocupa dos filas de escritorio. En móvil, las seis tarjetas se presentan en una columna. El enlace «Conocer más» lleva a Contacto con Desarrollo web seleccionado.
+- Chrome local verificó los nueve anchos solicitados, teclado, movimiento reducido y carga de los recursos. Los seis originales se conservan en `agency/design/services-originals/` con los mismos SHA-256.
+- [Informe y capturas de T016](../reports/PRJ-002-T016/INFORME.md).
+
+---
+
+# Histórico — PRJ-002-T015 · Ajustes finales del Hero
+
+**31 de diciembre de 2026.** El Director General aprobó definitivamente T015, con lo que se cierra la revisión de la portada. Esta aprobación se suma a la del símbolo v2 y `justmokastudio.`.
 
 - Las sombras se alinean con las seis suelas en móvil y escritorio. A 390 × 844 px la portada mide 844 px y conserva los 30 px bajo la cabecera.
 - El indicador de 44 × 44 px enlaza a Servicios desde móvil y escritorio. La comparación de diez vistas en Chrome confirmó la posición del texto, los botones y la ilustración.

@@ -100,3 +100,16 @@ form.addEventListener('submit', event => {
 
 form.hidden = false;
 document.querySelector('#year').textContent = String(new Date().getFullYear());
+
+if ('IntersectionObserver' in window) {
+  const serviceCards = document.querySelectorAll('#servicios .service-card');
+  const cardObserver = new IntersectionObserver(entries => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue;
+      target.classList.add('is-entering');
+      cardObserver.unobserve(target);
+    }
+  }, { threshold: .15 });
+
+  for (const card of serviceCards) cardObserver.observe(card);
+}

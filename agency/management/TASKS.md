@@ -1,10 +1,31 @@
 # Registro de tareas — PRJ-002
 
+## PRJ-002-T018 — Compactación definitiva del Bento en escritorio
+
+- **Alcance.** Reorganización horizontal y compactación de las seis tarjetas de Servicios en escritorio. La versión móvil aprobada y el anclaje de T017 quedan preservados.
+- **Ejecución.** Frontend (04) implementó los estilos de escritorio. QA y Ciberseguridad (07) revisó las capturas y corrigió un solapamiento visual detectado en Mantenimiento.
+- **Estado.** Implementada y verificada en Chrome local. Pendiente de aprobación visual definitiva del Director General.
+- **Evidencia.** [Informe, medidas y capturas](../reports/PRJ-002-T018/INFORME.md).
+
+## PRJ-002-T017 — Refinamiento visual de Servicios
+
+- **Alcance.** Compactación del encabezado y las seis tarjetas Bento de Servicios, con corrección del anclaje de llegada.
+- **Ejecución.** Frontend (04) implementó los ajustes localizados. QA y Ciberseguridad (07) realizó la revisión independiente posterior.
+- **Estado.** Implementada y verificada en Chrome local. Pendiente de aprobación visual definitiva del Director General.
+- **Evidencia.** [Informe, medidas y capturas](../reports/PRJ-002-T017/INFORME.md).
+
+## PRJ-002-T016 — Servicios · Moka Realistic Bento
+
+- **Alcance.** Seis servicios en cuadrícula Bento con Desarrollo web como bloque protagonista, imágenes WebP de Dirección y enlace a Contacto.
+- **Ejecución.** Frontend (04) implementó la sección. QA y Ciberseguridad (07) revisó de forma independiente. Coordinación optimizó los recursos, contrastó la portada con T015 y reunió las capturas.
+- **Estado.** Implementada y verificada en Chrome local. Pendiente de aprobación visual del Director General.
+- **Evidencia.** [Informe, pesos de las imágenes y capturas](../reports/PRJ-002-T016/INFORME.md).
+
 ## PRJ-002-T015 — Ajustes finales del Hero
 
 - **Alcance.** Sombras de contacto en móvil y escritorio, altura inicial de la portada móvil e indicador a Servicios también en escritorio.
 - **Ejecución.** Frontend (04) implementó los ajustes en `public/assets/css/creative.css`. QA (07) revisó la implementación en Chrome.
-- **Estado.** Implementada y verificada en local. Queda pendiente la aprobación visual de la portada.
+- **Estado.** Cerrada. El Director General aprobó definitivamente T015 y la portada.
 - **Evidencia.** [Informe breve y tres capturas](../reports/PRJ-002-T015/INFORME.md).
 
 ## PRJ-002-T014 — Moka Creative · Refinamiento de cabecera, navegación y portada

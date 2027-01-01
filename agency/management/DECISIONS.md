@@ -1,4 +1,16 @@
-# Registro de decisiones — PRJ-002
+﻿# Registro de decisiones — PRJ-002
+
+## D-020 — Compactación definitiva de Bento en escritorio
+
+T018 limita la compactación a `@media (min-width: 1100px)`. Las tarjetas se reorganizan horizontalmente para aprovechar sus imágenes y eliminar espacio interior. La versión móvil aprobada en T017, el anclaje de Servicios, la cabecera, la portada y las demás secciones quedan protegidos.
+
+## D-019 — Refinamiento compacto de Servicios
+
+T017 conserva la dirección Moka Realistic Bento y autoriza únicamente la compactación del encabezado y las tarjetas de Servicios. Se elimina el eyebrow de esa sección, se mantiene el del Hero y se deja `scroll-padding-top` como reserva única para el anclaje. Portafolio continúa fuera de alcance.
+
+## D-018 — Cierre de T015 y dirección visual de Servicios
+
+El Director General aprobó definitivamente T015 y cerró la cabecera, la navegación y la portada. T016 autoriza exclusivamente la sección Servicios con la dirección Moka Realistic Bento, seis imágenes aportadas por Dirección y una llamada a la sección de Contacto. La implementación de Servicios queda sujeta a aprobación visual de Dirección. Portafolio requiere una nueva orden.
 
 ## D-017 — Aprobación de la marca de cabecera y alcance de T015
 

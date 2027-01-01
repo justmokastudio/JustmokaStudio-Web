@@ -1,6 +1,6 @@
 # PRJ-002-T015 · Ajustes finales del Hero
 
-**31 de diciembre de 2026.** Implementación local verificada, pendiente de aprobación visual de la portada. Dirección aprobó definitivamente el símbolo v2 y la composición `justmokastudio.`.
+**31 de diciembre de 2026.** Implementación local verificada. El Director General dio la aprobación definitiva de T015 en la orden de T016. Dirección también aprobó definitivamente el símbolo v2 y la composición `justmokastudio.`.
 
 - **Sombras de contacto.** Frontend midió el WebP original de 1344 × 756 px. El área con alfa de al menos 128 ocupa de x=119 a 1228 y de y=39 a 729, con 26 px inferiores de margen. Se colocaron seis sombras elípticas suaves bajo las suelas.
 - **Altura móvil.** A 390 × 844 px, Servicios aparecía a los 763,4 px porque la altura dependía solo del contenido. El mínimo de `100svh`, con `100vh` como alternativa, lleva la portada a 844 px y conserva los 30 px entre cabecera y etiqueta. El espacio se añade después de los personajes. Cuando el contenido es más alto se puede seguir desplazando.
