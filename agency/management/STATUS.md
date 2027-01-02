@@ -1,4 +1,16 @@
-# Estado actual — Orden PRJ-002-T024 · Moka Expandable Bento Details
+# Estado actual — Orden PRJ-002-T026 · Moka Puzzle Process Polish
+
+El refinamiento local de Proceso incorpora una entrada más progresiva, trayectorias de encaje suaves, números e iconos ajustados individualmente y la firma manuscrita «Hecho con pasión y dedicación.» con revelado reversible. Se verificaron 15 tamaños en Chromium, Firefox y WebKit. La entrega queda pendiente de aprobación final del Director General. [Informe, QA y evidencias](../reports/PRJ-002-T026/INFORME.md).
+
+---
+
+# Histórico — Orden PRJ-002-T025 · Moka Puzzle Process
+
+La sección Proceso está implementada y verificada en local. Las cinco piezas se ensamblan con el scroll y regresan por el mismo recorrido al subir, con un solapamiento del 30 % entre etapas. Chromium, Firefox y WebKit completaron la matriz de 15 tamaños. La aprobación visual corresponde al Director General. [Informe, QA y evidencias](../reports/PRJ-002-T025/INFORME.md).
+
+---
+
+# Histórico — Orden PRJ-002-T024 · Moka Expandable Bento Details
 
 Los cinco proyectos abren un diálogo Bento mediante «Ver detalles». El panel adapta su distribución a cada pantalla y reúne las portadas, descripciones, objetivos, funcionalidades, tecnologías y aportaciones documentadas. La aprobación visual del Director General está pendiente. [Informe, QA y capturas](../reports/PRJ-002-T024-moka-expandable-bento-details/INFORME.md).
 
